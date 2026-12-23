@@ -139,4 +139,86 @@ function detail(m){
 }
 function formView(m){
   const v=m||{};
-  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><form class="box up" id="f"><h2>${m?"Editar mod":"Subir mod"}</h2><h3>Información</h3><div class="duo">${F.map(([k,t,y])=>`<label>${t}${k==="orientacion"||Array.isArray(y)?`<select name="${k}">${(y||["Horizontal","Vertical"]).map(o=>`<option ${v[k]===o?"selected":""}>${o}</option>`).join("")}</select>`:`<input name="${k}" type="${y||"text"}" value="${esc(v[k])}" ${k==="nombre"?"required":""}>`}</label>`).join("")}</div><h3>Descripción</h3><label>Se verá en el catálogo y debajo del video<textarea name="desc" rows="4" maxlength="500" placeholder="Cuenta de qué trata tu mod">${esc(v.desc)}</textarea></label><h3>Archivos</h3><label>Portada (imagen)<input type="file" name="img" accept="image/*"></label><label>Gameplay (MP4, máx. 32 MB)<input type="file" name="video" accept="video/mp4"></label><label>Enla
+  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><form class="box up" id="f"><h2>${m?"Editar mod":"Subir mod"}</h2><h3>Información</h3><div class="duo">${F.map(([k,t,y])=>`<label>${t}${k==="orientacion"||Array.isArray(y)?`<select name="${k}">${(y||["Horizontal","Vertical"]).map(o=>`<option ${v[k]===o?"selected":""}>${o}</option>`).join("")}</select>`:`<input name="${k}" type="${y||"text"}" value="${esc(v[k])}" ${k==="nombre"?"required":""}>`}</label>`).join("")}</div><h3>Descripción</h3><label>Se verá en el catálogo y debajo del video<textarea name="desc" rows="4" maxlength="500" placeholder="Cuenta de qué trata tu mod">${esc(v.desc)}</textarea></label><h3>Archivos</h3><label>Portada (imagen)<input type="file" name="img" accept="image/*"></label><label>Gameplay (MP4, máx. 32 MB)<input type="file" name="video" accept="video/mp4"></label><label>Enlace de descarga del mod (MediaFire, Drive…)<input name="url" type="url" pattern="https://.*" value="${esc(v.url)}" placeholder="https://"></label><label>O sube el archivo del mod (máx. 50 MB)<input type="file" name="file"></label><p id="msg" role="status"></p><button class="btn pink">${m?"Guardar cambios":"Publicar mod"}</button></form>`;
+  $("f").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.target,b=f.querySelector("button"),msg=$("msg"),data={},fresh=[],old=[];
+    for(const k of[...F.map(x=>x[0]),"desc","url"])data[k]=f.elements[k].value.trim();
+    data.file=v.file||"";data.img=v.img||"";data.video=v.video||"";data.fecha=v.fecha||Date.now();
+    b.disabled=true;msg.textContent="Subiendo, no cierres la página…";
+    try{
+      if(!data.url&&!data.file&&!f.elements.file.files[0])throw new Error("Falta el enlace o el archivo del mod.");
+      for(const k of["img","video","file"]){
+        const file=f.elements[k].files[0];if(!file)continue;
+        const max=k==="file"?50:32;if(file.size>max*1048576)throw new Error("El archivo supera "+max+" MB.");
+        const a=await assets.upload(file);fresh.push(a.id);if(data[k])old.push(data[k]);data[k]=a.id;
+      }
+      const id=m?m.id:"m"+Date.now().toString(36);
+      await db.doc("mods/"+id).set(data);
+      for(const i of old)await assets.delete(i).catch(()=>{});
+      location.hash="mod-"+id;alert("Guardado. El video y los archivos tardan 1 o 2 minutos en aparecer.");
+    }catch(err){
+      for(const i of fresh)await assets.delete(i).catch(()=>{});
+      msg.textContent="No se pudo guardar: "+err.message;b.disabled=false;
+    }
+  };
+}
+$("app").addEventListener("input",e=>{if(e.target.id==="q")filtrar()});
+$("app").addEventListener("click",e=>{const b=e.target.closest(".tag");if(!b)return;tag=tag===b.textContent?"":b.textContent;filtrar()});
+const enter=()=>{const a=$("app");a.classList.remove("in");void a.offsetWidth;a.classList.add("in")};
+addEventListener("hashchange",()=>{if(location.hash==="#catalogo")return;draw(true);enter();scrollTo(0,0)});
+const seg=location.pathname.split("/")[1];
+const OWNER=location.hostname.split(".")[0],REPO=seg&&!seg.includes(".")?seg:OWNER+".github.io";
+let token="";try{token=localStorage.getItem("fmm-token")||""}catch(e){}
+async function api(path,method="GET",body){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`,{method,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"},body:body&&JSON.stringify(body)});
+  if(r.status===404&&method==="GET")return null;
+  if(!r.ok)throw new Error("GitHub respondió "+r.status+". Revisa tu clave y sus permisos.");
+  return r.json();
+}
+const b64=blobf=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blobf)});
+async function readMods(){
+  if(token){const f=await api("mods.json");return{sha:f?.sha,data:f?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0)))):[]}}
+  const r=await fetch("mods.json?t="+Date.now(),{cache:"no-store"});
+  if(r.status===404)return{data:[]};
+  if(!r.ok)throw new Error(r.status);
+  return{data:await r.json()};
+}
+function emit(data){loaded=true;mods=data.sort((a,b)=>b.fecha-a.fecha);draw()}
+async function change(fn){
+  const cur=await readMods(),data=fn(cur.data);
+  await api("mods.json","PUT",{message:"Actualizar catálogo",content:await b64(new Blob([JSON.stringify(data,null,1)])),sha:cur.sha});
+  emit(data);
+}
+const github={
+  db:{doc:p=>{const id=p.split("/")[1];return{set:d=>change(l=>[...l.filter(x=>x.id!==id),{...d,id}]),delete:()=>change(l=>l.filter(x=>x.id!==id))}}},
+  assets:{
+    upload:async f=>{const id="files/"+Date.now().toString(36)+"-"+f.name.replace(/[^\w.-]+/g,"_");await api(id,"PUT",{message:"Subir "+f.name,content:await b64(f)});return{id}},
+    delete:async id=>{const f=await api(id);if(f)await api(id,"DELETE",{message:"Borrar "+id,sha:f.sha})}
+  }
+};
+function adminView(){
+  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><form class="box up" id="k"><h2>Acceso del dueño</h2><p>Pega tu clave de GitHub. Se guarda solo en este navegador. Déjala vacía para cerrar sesión.</p><label>Clave<input type="password" name="t" autocomplete="off"></label><p id="km" role="status"></p><button class="btn">Guardar</button></form>`;
+  $("k").onsubmit=async e=>{
+    e.preventDefault();
+    const t=e.target.elements.t.value.trim(),say=x=>$("km").textContent=x;
+    try{
+      if(t){
+        say("Comprobando la clave…");
+        const r=await fetch("https://api.github.com/user",{cache:"no-store",headers:{Authorization:"Bearer "+t}});
+        if(!r.ok)return say("GitHub rechazó la clave (error "+r.status+"). Cópiala completa o crea una nueva.");
+        const login=(await r.json()).login;
+        if(login.toLowerCase()!==OWNER.toLowerCase())return say("Esa clave es de la cuenta "+login+", no de la dueña de la página.");
+      }
+      localStorage.setItem("fmm-token",t);location.hash="inicio";location.reload();
+    }catch(x){say("No se pudo guardar: "+x.message+". No uses el modo incógnito.")}
+  };
+}
+db=github.db;
+async function isOwner(){
+  if(!token)return false;
+  try{const r=await fetch("https://api.github.com/user",{cache:"no-store",headers:{Authorization:"Bearer "+token}});return r.ok&&(await r.json()).login.toLowerCase()===OWNER.toLowerCase()}catch(e){return false}
+}
+draw(true);
+isOwner().then(ok=>{if(ok){assets=github.assets;$("new").hidden=false}else token="";return readMods()}).then(r=>{emit(r.data);draw(true)}).catch(e=>{$("app").textContent="No se pudieron cargar los mods: "+e.message+". Entra en #admin para revisar tu clave."});
+</script></body></html>
