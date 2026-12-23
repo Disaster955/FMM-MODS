@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es"><head>
+<meta name="google-site-verification" content="FqewOsdWroVCooOIWdrPBT55mhoTxevs-I4LJ7IflH8" /><meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FMM MODS: mods para Funky Maker Mobile</title>
+<meta name="description" content="Catálogo de mods para Funky Maker Mobile: mira el gameplay, revisa BPM, RAM y peso de cada nivel y descárgalo.">
+<link rel="canonical" href="https://disaster955.github.io/Funky-Maker-Mobile-Mods/">
+<link rel="icon" href="icono.png">
+<meta property="og:type" content="website"><meta property="og:title" content="FMM MODS: mods para Funky Maker Mobile"><meta property="og:description" content="Catálogo de mods para Funky Maker Mobile: mira el gameplay, revisa BPM, RAM y peso de cada nivel y descárgalo."><meta property="og:url" content="https://disaster955.github.io/Funky-Maker-Mobile-Mods/"><meta property="og:image" content="https://disaster955.github.io/Funky-Maker-Mobile-Mods/icono.png">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#efe7ff;--card:#fff;--ink:#1d0b3a;--line:#1d0b3a;--pink:#ff4fa3;--yellow:#ffd23f;color-scheme:only light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:600 16px Nunito,sans-serif}
+header,main{max-width:900px;margin:auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1,h2{font-family:"Lilita One",sans-serif;font-weight:400;margin:0}h1{font-size:1.9rem}
+.arrows{letter-spacing:4px;font-size:1.3rem}
+.btn{display:inline-block;font:1.1rem "Lilita One",sans-serif;background:var(--yellow);color:#1d0b3a;border:3px solid var(--line);border-radius:14px;box-shadow:0 5px 0 var(--line);padding:9px 18px;text-decoration:none;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.pink{background:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:14px}
+.card,.box{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line);overflow:hidden;color:inherit;text-decoration:none}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:var(--pink);font-size:3rem}
+.card b{display:block;padding:10px;overflow-wrap:anywhere}.box{padding:14px;margin:14px 0}
+video{width:100%;max-height:60vh;background:#000;border-radius:14px;margin:12px 0}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:0}dt{font-size:.8rem;opacity:.75}dd{margin:0;font:1.3rem "Lilita One",sans-serif;overflow-wrap:anywhere}
+label{display:block;margin:10px 0 0}input,select,textarea{width:100%;font:inherit;padding:9px;border-radius:10px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+p{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}
+body{min-height:100vh;background-image:repeating-linear-gradient(45deg,transparent 0 22px,#8b5cf622 22px 44px)}
+header{background:#2a1260;color:#fff;border:3px solid var(--line);border-top:0;border-radius:0 0 20px 20px;box-shadow:0 6px 0 var(--line)}h1{color:#ffd23f;font-size:2.3rem;-webkit-text-stroke:6px #0c0420;paint-order:stroke fill}
+.card{border-width:4px}.card b{font:1.15rem "Lilita One",sans-serif;background:#2a1260;color:#fff}.box h2{margin:-14px -14px 12px;padding:10px 14px;background:#2a1260;color:#fff}dl>div{border:3px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}.demo{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;background:#000;color:#fff;border-radius:14px;margin:12px 0;padding:10px}.btn:disabled{opacity:.6}
+.arrows b{display:inline-block;font-weight:400;animation:beat 1.2s infinite}.arrows b:nth-child(2){animation-delay:.15s}.arrows b:nth-child(3){animation-delay:.3s}.arrows b:nth-child(4){animation-delay:.45s}
+@keyframes beat{0%,40%,100%{transform:none}15%{transform:translateY(-6px) scale(1.25)}}
+body{animation:scroll 6s linear infinite}@keyframes scroll{to{background-position:62px 0}}
+#app.in>*{animation:pop .4s cubic-bezier(.2,1.5,.4,1) backwards}#app.in>*:nth-child(2){animation-delay:.08s}
+.grid .card{animation:pop .4s backwards;transition:transform .2s,box-shadow .2s}.card:nth-child(2n){animation-delay:.1s}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-2deg) scale(1.03);box-shadow:0 12px 0 var(--line),0 0 24px var(--pink)}.card:active{transform:scale(.95)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}}
+.btn{position:relative;overflow:hidden;transition:transform .1s,box-shadow .1s,filter .2s}.btn:hover{filter:brightness(1.12)}
+.btn.pink::after{content:"";position:absolute;top:0;bottom:0;width:30px;left:-50px;background:#fff8;transform:skewX(-20deg);animation:shine 2.5s infinite}@keyframes shine{50%,100%{left:130%}}
+dl>div{transition:transform .2s}dl>div:hover{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(135deg,#3b1785,#8b2fc9 60%,#ff4fa3);padding:20px;justify-content:center;text-align:center;flex-direction:column}
+.arrows b{font-size:1.5rem;background:#0c0420;border-radius:10px;padding:2px 5px;margin:0 2px;letter-spacing:0}h1{font-size:clamp(2.4rem,11vw,4rem);letter-spacing:2px;margin-top:8px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px;margin-top:20px}
+.card img,.ph{aspect-ratio:16/10}.ph{background:radial-gradient(circle,#ff4fa3,#3b1785);font-size:4rem}
+.card b{font-size:1.35rem}.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px}.chips i{font:800 .8rem Nunito,sans-serif;font-style:normal;padding:4px 10px;border-radius:99px;background:var(--yellow);color:#1d0b3a}.chips i:nth-child(2){background:#5ee7ff}.chips i:nth-child(3){background:#8dff8a}
+.box{box-shadow:0 8px 0 var(--line)}dl>div{border-top:6px solid var(--pink)}dl>div:nth-child(4n+2){border-top-color:#5ee7ff}dl>div:nth-child(4n+3){border-top-color:#8dff8a}dl>div:nth-child(4n){border-top-color:var(--yellow)}
+.box>.btn.pink{display:block;text-align:center;font-size:1.5rem;padding:14px}input:focus,select:focus,textarea:focus{outline:3px solid var(--pink)}
+:root,:root[data-theme=dark],:root[data-theme=light]{--bg:#17161f;--card:#24232f;--ink:#f4f3fa;--line:#08080c;--pink:#8b5cf6;--yellow:#ffc93c;color-scheme:only light}
+body{background-image:none;animation:none}header{background:#24232f;border-bottom:5px solid #8b5cf6;padding:16px}h1{color:#fff}
+.btn.pink{color:#fff}.btn.pink::after{display:none}
+.card,.box{border-width:3px;border-radius:14px}.card b,.box h2{background:#2f2e3d}.ph{background:#3a2d66}
+.card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 11px 0 var(--line),0 0 0 3px #8b5cf6}
+.chips i,.chips i:nth-child(n){background:#3a3950;color:#f4f3fa}.chips i:first-child{background:#ffc93c;color:#17161f}
+dl>div,dl>div:nth-child(n){border-top:3px solid #8b5cf6;background:#17161f}
+:root,:root[data-theme=dark],:root[data-theme=light]{--bg:#d8ca66;--card:#8d7d22;--ink:#2f2918;--line:#4a411c;--pink:#665a14;--yellow:#b39232;color-scheme:only light}
+header{background:#423823;border-bottom-color:#b39232}h1{color:#fdfcc0}.btn{color:#fdfcc0}.btn.pink{background:#665a14}
+.grid{grid-template-columns:1fr;gap:14px}.card{display:grid;grid-template-columns:96px 1fr;align-items:center;color:#fdfcc0}.card img,.card .ph{grid-row:span 2;height:100%;min-height:96px;aspect-ratio:auto;background-color:#665a14}.ph{background:#665a14}.card b,.box h2{background:none;color:#fdfcc0}.box h2{background:#423823}.card .chips{padding-top:0}
+.card:hover,.card:focus-visible{transform:translateX(6px);background:#b39232;box-shadow:0 6px 0 var(--line)}
+.box{color:#fdfcc0}dl>div,dl>div:nth-child(n){background:#665a14;border-color:#c0c070}.box>.btn.pink{background:#b39232}
+.chips i,.chips i:nth-child(n){background:#423823;color:#fdfcc0}input,select,textarea,#q{background:#c0c275;color:#2f2918}#q{margin-top:6px;font-size:1.2rem}
+#new{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top,0px));font-size:.85rem;padding:4px 10px;box-shadow:0 3px 0 var(--line)}
+body.editing{background:#6565bd}.editing header{background:#2a2a47;border-color:#c9d5ee}
+.up{background:#283d48;color:#dff4f6;border-color:#283d48;padding:10px}.box.up h2,.up h3{margin:-10px -10px 10px;background:#5a94a0;color:#e6fbfd;text-align:center;font:1.4rem "Lilita One",sans-serif;padding:8px}.up h3{margin:16px -10px 8px;background:#44707c}
+.up label{background:#47687e;border-radius:10px;padding:8px;text-align:center}.up input,.up select,.up textarea{margin-top:4px;background:#1c2c33;color:#e6fbfd;border:0;text-align:center}.up .btn{display:block;width:100%;background:#c9d5ee;color:#34507a;font-size:1.4rem}
+body.viewing{background:#6767a0;color:#eef2ff}.viewing header{background:#40456c;border-color:#8ba6e4}
+.viewing main>.btn{background:#c9d5ee;color:#3a557c;border-color:#32324e}.viewing .box{background:none;border:0;box-shadow:none;padding:0;overflow:visible;color:#eef2ff}
+.viewing .box h2{margin:0;padding:16px;background:#292a47;text-align:center;font-size:2rem;border-radius:10px;box-shadow:0 5px 0 #32324e;overflow-wrap:anywhere}
+.viewing h3{font:1.5rem "Lilita One",sans-serif;margin:20px 0 8px;text-shadow:3px 3px 0 #32324e}
+.viewing dl{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.viewing dl>div,.viewing dl>div:nth-child(n){background:#0f1922;border:0;border-radius:10px;box-shadow:0 5px 0 #32324e;text-align:center}
+.viewing .box>.btn.pink,.viewing .demo+dl~.btn{background:#abbdec;color:#2c3f66;border-color:#32324e}.viewing video,.viewing .demo{background:#0f1922;box-shadow:0 5px 0 #32324e}
+body{--deco:#665a14;padding-bottom:90px}body.viewing{--deco:#c9d5ee}body.editing{--deco:#8fd3dc}
+body::before{content:"♪   ★\A\A      ♫\A\A  ✦     ♪\A\A        ★\A\A ♫    ✦";white-space:pre;position:fixed;z-index:-1;pointer-events:none;inset:120px 0 0;font-size:clamp(2.5rem,12vw,6rem);line-height:1.1;text-align:center;color:var(--deco);opacity:.22;animation:float 5s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;left:0;right:0;bottom:0;height:80px;background:repeating-linear-gradient(90deg,var(--deco) 0 12px,transparent 12px 18px);opacity:.45;clip-path:polygon(0 60%,10% 60%,10% 20%,20% 20%,20% 75%,30% 75%,30% 0,40% 0,40% 50%,50% 50%,50% 25%,60% 25%,60% 70%,70% 70%,70% 10%,80% 10%,80% 55%,90% 55%,90% 30%,100% 30%,100% 100%,0 100%);transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-22px)}}@keyframes eq{to{transform:scaleY(.45)}}
+.viewing h3::before,.up h3::before{content:"♪ "}.viewing h3::after,.up h3::after{content:" ♪"}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+header{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 90px 10px 12px;text-align:left}header h1{font-size:clamp(1.4rem,6vw,2.2rem);margin:0;-webkit-text-stroke-width:4px}
+.arrows{display:grid;grid-template-columns:repeat(2,22px);gap:4px}.arrows b{width:22px;height:22px;margin:0;padding:0;background:var(--c);border:2px solid #0c0420;border-radius:50%;position:relative}
+.arrows b::before{content:"";position:absolute;inset:3px;background:#0c0420;rotate:var(--r);clip-path:polygon(50% 0,100% 52%,68% 52%,68% 100%,32% 100%,32% 52%,0 52%)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tag{font:800 .85rem Nunito,sans-serif;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:#423823;color:#fdfcc0;cursor:pointer}.tag[aria-pressed=true]{background:#fdfcc0;color:#2f2918}
+.duo{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-items:end}.duo label{margin:0;height:100%}.up textarea{text-align:left;resize:vertical}.up input[type=file]{font-size:.85rem}
+.card .img,.card img,.card .ph{grid-row:span 3}.res{grid-column:2;padding:0 10px 10px;font-size:.85rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.res{padding-bottom:0;margin-bottom:10px}
+.desc{background:#0f1922;border-radius:10px;padding:12px;box-shadow:0 5px 0 #32324e}
+.tags{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none;gap:10px;padding:4px 40px 8px 2px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.tags::-webkit-scrollbar{display:none}
+.tag{flex:none;white-space:nowrap;font-size:.95rem;padding:10px 16px;box-shadow:0 3px 0 var(--line)}
+main{padding:18px 14px}#q{padding:14px 18px;border-radius:14px;box-shadow:0 5px 0 var(--line)}
+.grid{gap:18px;margin-top:14px}.card{grid-template-columns:110px minmax(0,1fr);border-radius:16px;min-height:118px}.card b{padding:12px 12px 6px;align-self:end}.card .chips{align-self:start;padding:0 12px 12px}.card img,.card .ph{grid-row:span 2}
+header>div{display:flex;align-items:center;gap:12px}
+.card,.card b{color:#fffde0}.card{background:#6e6119}.card:hover,.card:focus-visible{background:#544a10}.btn{color:#221c08}.btn.pink{color:#fdfcc0;background:#5c5112}dt{opacity:1}
+main>section h2{font-size:1.5rem}#app{margin-top:16px}footer{text-align:center;padding:16px}footer a{display:inline-block;padding:8px 12px;border-radius:8px;background:#423823;color:#fdfcc0}
+</style></head><body>
+<header><div><div class="arrows" aria-hidden="true"><b style="--c:#ffd23f;--r:-90deg"></b><b style="--c:#5ee7ff;--r:180deg"></b><b style="--c:#8dff8a;--r:0deg"></b><b style="--c:#ff8a70;--r:90deg"></b></div><h1>FMM MODS</h1></div>
+<a class="btn pink" id="new" href="#subir" aria-label="Subir mod" hidden>+ Subir</a></header>
+<main><section><h2>Mods para Funky Maker Mobile</h2><p>Catálogo de mods para Funky Maker Mobile: mira el gameplay, revisa BPM, RAM y peso de cada nivel y descárgalo.</p><a class="btn" href="#catalogo">Ver los mods</a></section>
+<div id="catalogo"></div><div id="app">Cargando mods…</div>
+<noscript><p>Activa JavaScript para ver el catálogo de mods y descargarlos.</p></noscript></main>
+<footer><nav><a href="./">Inicio</a> <a href="privacidad.html">Privacidad</a></nav></footer>
+<script>
+const F=[["nombre","Nombre del nivel"],["bpm","BPM","number"],["peso","Peso del mod (ej. 85 MB)"],["ram","Consumo de RAM (ej. 600 MB)"],["orientacion","Orientación"],["duracion","Duración (ej. 2:30)"],["flechas","Flechas (ej. 450)"],["dificultad","Dificultad"],["autor","Creador del mod"],["actualizado","Última actualización","date"],["tel","RAM del teléfono",["","2-4 GB RAM","4-6 GB RAM","6-8 GB RAM"]],["tipo","Tipo",["","Original","Adaptación","Meme"]],["cutscene","Cutscene con lyrics",["No","Sí"]]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const blob=id=>id?encodeURI(id):"";
+let db,assets,mods=[],loaded=false,drawn="";
+const EJ={id:"ejemplo",ej:true,tel:"2-4 GB RAM",tipo:"Original",cutscene:"Sí",actualizado:"2026-12-23",nombre:"Noche Neón (ejemplo)",bpm:"160",peso:"85 MB",ram:"600 MB",orientacion:"Horizontal",duracion:"2:30",flechas:"450",dificultad:"Difícil",autor:"Tu nombre",desc:"Este es un mod inventado para mostrar cómo se ve la ficha. Desaparece cuando publiques el primero."};
+const list=()=>mods.length?mods:[EJ];
+const TAGS=["2-4 GB RAM","4-6 GB RAM","6-8 GB RAM","Original","Adaptación","Horizontal","Vertical","Meme","Lyrics"];
+const etq=m=>[m.tel,m.tipo,m.orientacion,m.cutscene==="Sí"&&"Lyrics"].filter(Boolean);
+let tag="";
+function filtrar(){const t=($("q")?.value||"").toLowerCase();document.querySelectorAll(".card").forEach(c=>c.hidden=!c.querySelector("b").textContent.toLowerCase().includes(t)||(!!tag&&!c.dataset.t.split("|").includes(tag)));document.querySelectorAll(".tag").forEach(b=>b.setAttribute("aria-pressed",b.textContent===tag))}
+function draw(force){
+  const h=location.hash.slice(1);
+  if(h==="admin")return adminView();
+  const m=list().find(x=>"mod-"+x.id===h||"editar-"+x.id===h);
+  const form=assets&&(h==="subir"||(m&&!m.ej&&h.startsWith("editar-")));
+  const key=h+JSON.stringify(m||"");
+  document.body.classList.toggle("editing",!!form);
+  document.body.classList.toggle("viewing",!!m&&!form);
+  if(!force&&(form&&drawn.startsWith(h)||h.startsWith("mod-")&&drawn===key))return;
+  drawn=key;
+  if(form)return formView(h==="subir"?null:m);
+  if(!loaded&&!(m&&m.ej))loaded||(mods=[]);
+  if(m)return detail(m);
+  $("app").innerHTML='<input id="q" type="search" placeholder="Buscar nivel…" aria-label="Buscar nivel"><div class="tags">'+TAGS.map(t=>`<button class="tag">${t}</button>`).join("")+'</div><div class="grid">'+list().map(x=>`<a class="card" href="#mod-${esc(x.id)}" data-t="${esc(etq(x).join("|"))}">${x.img?`<img src="${blob(x.img)}" alt="">`:'<div class="ph">🎵</div>'}<b>${esc(x.nombre)}</b><span class="chips">${[x.bpm&&x.bpm+" BPM",x.ram&&x.ram+" RAM",x.peso,x.dificultad,...etq(x)].filter(Boolean).map(t=>`<i>${esc(t)}</i>`).join("")}</span></a>`).join("")+"</div>";
+  filtrar();
+}
+function detail(m){
+  const url=/^https:\/\//.test(m.url)?m.url:"";
+  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><div class="box"><h2>${esc(m.nombre)}</h2>${m.video?`<video src="${blob(m.video)}" controls playsinline preload="metadata"></video>`:m.ej?'<div class="demo">▶ Aquí se verá tu video de gameplay (MP4)</div>':""}${m.desc?`<p class="desc">${esc(m.desc)}</p>`:""}<h3>Características</h3><dl>${F.slice(1).filter(f=>m[f[0]]).map(f=>`<div><dt>${f[1].split(" (")[0]}</dt><dd>${esc(f[2]==="date"?m[f[0]].split("-").reverse().join("/"):m[f[0]])}</dd></div>`).join("")}</dl><h3>Descargar</h3>${m.file?`<a class="btn pink" href="${blob(m.file)}" download>Descargar mod</a>`:url?`<a class="btn pink" href="${esc(url)}" target="_blank" rel="noopener">Descargar mod</a>`:m.ej?'<button class="btn pink" disabled>Descargar mod</button>':""}</div>${assets&&!m.ej?`<a class="btn" href="#editar-${esc(m.id)}">Editar</a> <button class="btn" id="del">Borrar</button> <span id="msg"></span>`:""}`;
+  const d=$("del");if(!d)return;
+  d.onclick=async()=>{
+    if(!d.dataset.ok){d.dataset.ok=1;d.textContent="Toca otra vez para borrar";return}
+    try{await db.doc("mods/"+m.id).delete();for(const i of[m.img,m.video,m.file])if(i)await assets.delete(i).catch(()=>{});location.hash="inicio"}
+    catch(e){$("msg").textContent="No se pudo borrar: "+e.message}
+  };
+}
+function formView(m){
+  const v=m||{};
+  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><form class="box up" id="f"><h2>${m?"Editar mod":"Subir mod"}</h2><h3>Información</h3><div class="duo">${F.map(([k,t,y])=>`<label>${t}${k==="orientacion"||Array.isArray(y)?`<select name="${k}">${(y||["Horizontal","Vertical"]).map(o=>`<option ${v[k]===o?"selected":""}>${o}</option>`).join("")}</select>`:`<input name="${k}" type="${y||"text"}" value="${esc(v[k])}" ${k==="nombre"?"required":""}>`}</label>`).join("")}</div><h3>Descripción</h3><label>Se verá en el catálogo y debajo del video<textarea name="desc" rows="4" maxlength="500" placeholder="Cuenta de qué trata tu mod">${esc(v.desc)}</textarea></label><h3>Archivos</h3><label>Portada (imagen)<input type="file" name="img" accept="image/*"></label><label>Gameplay (MP4, máx. 32 MB)<input type="file" name="video" accept="video/mp4"></label><label>Enlace de descarga del mod (MediaFire, Drive…)<input name="url" type="url" pattern="https://.*" value="${esc(v.url)}" placeholder="https://"></label><label>O sube el archivo del mod (máx. 50 MB)<input type="file" name="file"></label><p id="msg" role="status"></p><button class="btn pink">${m?"Guardar cambios":"Publicar mod"}</button></form>`;
+  $("f").onsubmit=async e=>{
+    e.preventDefault();
+    const f=e.target,b=f.querySelector("button"),msg=$("msg"),data={},fresh=[],old=[];
+    for(const k of[...F.map(x=>x[0]),"desc","url"])data[k]=f.elements[k].value.trim();
+    data.file=v.file||"";data.img=v.img||"";data.video=v.video||"";data.fecha=v.fecha||Date.now();
+    b.disabled=true;msg.textContent="Subiendo, no cierres la página…";
+    try{
+      if(!data.url&&!data.file&&!f.elements.file.files[0])throw new Error("Falta el enlace o el archivo del mod.");
+      for(const k of["img","video","file"]){
+        const file=f.elements[k].files[0];if(!file)continue;
+        const max=k==="file"?50:32;if(file.size>max*1048576)throw new Error("El archivo supera "+max+" MB.");
+        const a=await assets.upload(file);fresh.push(a.id);if(data[k])old.push(data[k]);data[k]=a.id;
+      }
+      const id=m?m.id:"m"+Date.now().toString(36);
+      await db.doc("mods/"+id).set(data);
+      for(const i of old)await assets.delete(i).catch(()=>{});
+      location.hash="mod-"+id;alert("Guardado. El video y los archivos tardan 1 o 2 minutos en aparecer.");
+    }catch(err){
+      for(const i of fresh)await assets.delete(i).catch(()=>{});
+      msg.textContent="No se pudo guardar: "+err.message;b.disabled=false;
+    }
+  };
+}
+$("app").addEventListener("input",e=>{if(e.target.id==="q")filtrar()});
+$("app").addEventListener("click",e=>{const b=e.target.closest(".tag");if(!b)return;tag=tag===b.textContent?"":b.textContent;filtrar()});
+const enter=()=>{const a=$("app");a.classList.remove("in");void a.offsetWidth;a.classList.add("in")};
+addEventListener("hashchange",()=>{if(location.hash==="#catalogo")return;draw(true);enter();scrollTo(0,0)});
+const seg=location.pathname.split("/")[1];
+const OWNER=location.hostname.split(".")[0],REPO=seg&&!seg.includes(".")?seg:OWNER+".github.io";
+let token="";try{token=localStorage.getItem("fmm-token")||""}catch(e){}
+async function api(path,method="GET",body){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`,{method,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"},body:body&&JSON.stringify(body)});
+  if(r.status===404&&method==="GET")return null;
+  if(!r.ok)throw new Error("GitHub respondió "+r.status+". Revisa tu clave y sus permisos.");
+  return r.json();
+}
+const b64=blobf=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blobf)});
+async function readMods(){
+  if(token){const f=await api("mods.json");return{sha:f?.sha,data:f?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0)))):[]}}
+  const r=await fetch("mods.json?t="+Date.now(),{cache:"no-store"});
+  if(r.status===404)return{data:[]};
+  if(!r.ok)throw new Error(r.status);
+  return{data:await r.json()};
+}
+function emit(data){loaded=true;mods=data.sort((a,b)=>b.fecha-a.fecha);draw()}
+async function change(fn){
+  const cur=await readMods(),data=fn(cur.data);
+  await api("mods.json","PUT",{message:"Actualizar catálogo",content:await b64(new Blob([JSON.stringify(data,null,1)])),sha:cur.sha});
+  emit(data);
+}
+const github={
+  db:{doc:p=>{const id=p.split("/")[1];return{set:d=>change(l=>[...l.filter(x=>x.id!==id),{...d,id}]),delete:()=>change(l=>l.filter(x=>x.id!==id))}}},
+  assets:{
+    upload:async f=>{const id="files/"+Date.now().toString(36)+"-"+f.name.replace(/[^\w.-]+/g,"_");await api(id,"PUT",{message:"Subir "+f.name,content:await b64(f)});return{id}},
+    delete:async id=>{const f=await api(id);if(f)await api(id,"DELETE",{message:"Borrar "+id,sha:f.sha})}
+  }
+};
+function adminView(){
+  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><form class="box up" id="k"><h2>Acceso del dueño</h2><p>Pega tu clave de GitHub. Se guarda solo en este navegador. Déjala vacía para cerrar sesión.</p><label>Clave<input type="password" name="t" autocomplete="off"></label><br><button class="btn">Guardar</button></form>`;
+  $("k").onsubmit=e=>{e.preventDefault();try{localStorage.setItem("fmm-token",e.target.elements.t.value.trim())}catch(x){}location.hash="inicio";location.reload()};
+}
+db=github.db;
+async function isOwner(){
+  if(!token)return false;
+  try{const r=await fetch("https://api.github.com/user",{cache:"no-store",headers:{Authorization:"Bearer "+token}});return r.ok&&(await r.json()).login.toLowerCase()===OWNER.toLowerCase()}catch(e){return false}
+}
+draw(true);
+isOwner().then(ok=>{if(ok){assets=github.assets;$("new").hidden=false}else token="";return readMods()}).then(r=>{emit(r.data);draw(true)}).catch(e=>{$("app").textContent="No se pudieron cargar los mods: "+e.message+". Entra en #admin para revisar tu clave."});
+</script></body></html>
