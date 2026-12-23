@@ -94,11 +94,11 @@ header>div{display:flex;align-items:center;gap:12px}
 main>section h2{font-size:1.5rem}#app{margin-top:16px}footer{text-align:center;padding:16px}footer a{display:inline-block;padding:8px 12px;border-radius:8px;background:#423823;color:#fdfcc0}
 </style></head><body>
 <header><div><div class="arrows" aria-hidden="true"><b style="--c:#ffd23f;--r:-90deg"></b><b style="--c:#5ee7ff;--r:180deg"></b><b style="--c:#8dff8a;--r:0deg"></b><b style="--c:#ff8a70;--r:90deg"></b></div><h1>FMM MODS</h1></div>
-<a class="btn pink" id="new" href="#subir" aria-label="Subir mod" hidden>+ Subir</a></header>
+<a class="btn pink" id="new" href="#subir" aria-label="Subir mod">+ Subir</a></header>
 <main><section><h2>Mods para Funky Maker Mobile</h2><p>Catálogo de mods para Funky Maker Mobile: mira el gameplay, revisa BPM, RAM y peso de cada nivel y descárgalo.</p><a class="btn" href="#catalogo">Ver los mods</a></section>
 <div id="catalogo"></div><div id="app">Cargando mods…</div>
 <noscript><p>Activa JavaScript para ver el catálogo de mods y descargarlos.</p></noscript></main>
-<footer><nav><a href="./">Inicio</a> <a href="privacidad.html">Privacidad</a> <a href="#admin">Acceso del dueño</a></nav></footer>
+<footer><nav><a href="./">Inicio</a> <a href="privacidad.html">Privacidad</a> <a href="#admin">Subir mods</a></nav></footer>
 <script>
 const F=[["nombre","Nombre del nivel"],["bpm","BPM","number"],["peso","Peso del mod (ej. 85 MB)"],["ram","Consumo de RAM (ej. 600 MB)"],["orientacion","Orientación"],["duracion","Duración (ej. 2:30)"],["flechas","Flechas (ej. 450)"],["dificultad","Dificultad"],["autor","Creador del mod"],["actualizado","Última actualización","date"],["tel","RAM del teléfono",["","2-4 GB RAM","4-6 GB RAM","6-8 GB RAM"]],["tipo","Tipo",["","Original","Adaptación","Meme"]],["cutscene","Cutscene con lyrics",["No","Sí"]]];
 const $=id=>document.getElementById(id);
@@ -113,7 +113,7 @@ let tag="";
 function filtrar(){const t=($("q")?.value||"").toLowerCase();document.querySelectorAll(".card").forEach(c=>c.hidden=!c.querySelector("b").textContent.toLowerCase().includes(t)||(!!tag&&!c.dataset.t.split("|").includes(tag)));document.querySelectorAll(".tag").forEach(b=>b.setAttribute("aria-pressed",b.textContent===tag))}
 function draw(force){
   const h=location.hash.slice(1);
-  if(h==="admin")return adminView();
+  if(h==="admin"||(h==="subir"&&!assets)){if(!$("k"))adminView();return}
   const m=list().find(x=>"mod-"+x.id===h||"editar-"+x.id===h);
   const form=assets&&(h==="subir"||(m&&!m.ej&&h.startsWith("editar-")));
   const key=h+JSON.stringify(m||"");
@@ -197,21 +197,38 @@ const github={
     delete:async id=>{const f=await api(id);if(f)await api(id,"DELETE",{message:"Borrar "+id,sha:f.sha})}
   }
 };
+const enc=new TextEncoder(),to64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),from64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function llave(pass,salt){
+  const base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt,iterations:600000},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function entrar(t){localStorage.setItem("fmm-token",t);location.hash="subir";location.reload()}
 function adminView(){
-  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a><form class="box up" id="k"><h2>Acceso del dueño</h2><p>Pega tu clave de GitHub. Se guarda solo en este navegador. Déjala vacía para cerrar sesión.</p><label>Clave<input type="password" name="t" autocomplete="off"></label><p id="km" role="status"></p><button class="btn">Guardar</button></form>`;
+  $("app").innerHTML=`<a class="btn" href="#inicio">Volver</a>
+<form class="box up" id="k"><h2>Subir mods</h2><label>Contraseña<input type="password" name="p" required></label><p id="km" role="status"></p><button class="btn">Entrar</button>
+<p>Si no tienes la contraseña, puedes solicitarla al creador de la página web.</p><p>TikTok: <a style="color:inherit" href="https://www.tiktok.com/@creador.de.nivele1" target="_blank" rel="noopener">@creador.de.nivele1</a></p></form>
+<details class="box up"><summary>Configuración del creador (solo la primera vez)</summary><form id="c"><label>Contraseña que quieres usar<input type="password" name="p" required minlength="12"></label><label>Tu clave de GitHub<input type="password" name="t" required></label><p id="cm" role="status"></p><button class="btn">Guardar acceso</button></form></details>
+${token?'<button class="btn" id="out">Cerrar sesión</button>':""}`;
+  if($("out"))$("out").onclick=()=>{localStorage.removeItem("fmm-token");location.hash="inicio";location.reload()};
   $("k").onsubmit=async e=>{
-    e.preventDefault();
-    const t=e.target.elements.t.value.trim(),say=x=>$("km").textContent=x;
+    e.preventDefault();const say=x=>$("km").textContent=x;say("Comprobando…");
+    let d,t;
+    try{const r=await fetch("acceso.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;d=await r.json()}catch(x){return say("El acceso todavía no está configurado. Si acabas de hacerlo, espera 2 minutos.")}
+    try{t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:from64(d.iv)},await llave(e.target.elements.p.value,from64(d.salt)),from64(d.data)))}catch(x){return say("Contraseña incorrecta.")}
+    entrar(t);
+  };
+  $("c").onsubmit=async e=>{
+    e.preventDefault();const say=x=>$("cm").textContent=x,{p,t}=e.target.elements;say("Guardando…");
     try{
-      if(t){
-        say("Comprobando la clave…");
-        const r=await fetch("https://api.github.com/user",{cache:"no-store",headers:{Authorization:"Bearer "+t}});
-        if(!r.ok)return say("GitHub rechazó la clave (error "+r.status+"). Cópiala completa o crea una nueva.");
-        const login=(await r.json()).login;
-        if(login.toLowerCase()!==OWNER.toLowerCase())return say("Esa clave es de la cuenta "+login+", no de la dueña de la página.");
-      }
-      localStorage.setItem("fmm-token",t);location.hash="inicio";location.reload();
-    }catch(x){say("No se pudo guardar: "+x.message+". No uses el modo incógnito.")}
+      const r=await fetch("https://api.github.com/user",{cache:"no-store",headers:{Authorization:"Bearer "+t.value.trim()}});
+      if(!r.ok||(await r.json()).login.toLowerCase()!==OWNER.toLowerCase())return say("Esa clave no es válida o no es de la cuenta dueña de la página.");
+      token=t.value.trim();
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},await llave(p.value,salt),enc.encode(token));
+      const old=await api("acceso.json");
+      await api("acceso.json","PUT",{message:"Configurar acceso",content:await b64(new Blob([JSON.stringify({salt:to64(salt),iv:to64(iv),data:to64(data)})])),sha:old?.sha});
+      entrar(token);
+    }catch(x){say("No se pudo guardar: "+x.message)}
   };
 }
 db=github.db;
@@ -220,5 +237,5 @@ async function isOwner(){
   try{const r=await fetch("https://api.github.com/user",{cache:"no-store",headers:{Authorization:"Bearer "+token}});return r.ok&&(await r.json()).login.toLowerCase()===OWNER.toLowerCase()}catch(e){return false}
 }
 draw(true);
-isOwner().then(ok=>{if(ok){assets=github.assets;$("new").hidden=false}else token="";return readMods()}).then(r=>{emit(r.data);draw(true)}).catch(e=>{$("app").textContent="No se pudieron cargar los mods: "+e.message+". Entra en #admin para revisar tu clave."});
+isOwner().then(ok=>{if(ok){assets=github.assets;$("new").hidden=false}else token="";return readMods()}).then(r=>{emit(r.data);draw(true)}).catch(e=>{$("app").textContent="No se pudieron cargar los mods: "+e.message+". Vuelve a intentarlo en unos minutos."});
 </script></body></html>
